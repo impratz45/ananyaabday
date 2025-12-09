@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananyaa Birthday Surprise</title>
+    <style>
+        :root {
+            --color-primary: #ff6b9d;
+            --color-secondary: #1a1a1a;
+            --color-bg: #0f0f0f;
+            --color-text: #ffffff;
+            --color-accent: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, var(--color-secondary) 0%, #2d1b2e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #ff9ac9;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            perspective: 1000px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 350px;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            padding: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, var(--color-primary), #ff8ab3);
+            color: var(--color-bg);
+            border: 3px solid var(--color-accent);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+        }
+
+        .flip-card-front:hover {
+            transform: scale(1.08) translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255, 107, 157, 0.8);
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #2d1b2e, #1a0f2e);
+            color: var(--color-text);
+            transform: rotateY(180deg);
+            border: 2px solid var(--color-accent);
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        .flip-card-back .message-title {
+            font-size: 1.8em;
+            color: var(--color-accent);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .flip-card-back .message-text {
+            font-size: 1em;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .front-number {
+            font-size: 4em;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .front-label {
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 107, 157, 0.2);
+            border-radius: 10px;
+            margin-top: 40px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--color-primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .personality-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 107, 157, 0.3);
+            flex-wrap: wrap;
+        }
+
+        .interactive-section {
+            margin-top: 60px;
+            padding: 30px;
+            background: rgba(255, 107, 157, 0.1);
+            border-radius: 15px;
+            border: 2px solid var(--color-primary);
+        }
+
+        .interactive-title {
+            color: #ffb6d9;
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .section-container {
+            display: none;
+        }
+
+        .section-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .roast-button {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--color-primary), #ff8ab3);
+            color: var(--color-bg);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .roast-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.5);
+        }
+
+        .roast-display {
+            background: linear-gradient(135deg, #2d1b2e, #1a0f2e);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--color-accent);
+            font-size: 1.2em;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .question-display {
+            background: linear-gradient(135deg, #2d1b2e, #1a0f2e);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid var(--color-accent);
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: #ffb6d9;
+            font-weight: bold;
+        }
+
+        .answer-text {
+            font-size: 1.1em;
+            color: #e0e0e0;
+            line-height: 1.8;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--color-primary);
+            color: var(--color-bg);
+            transform: translateY(-2px);
+        }
+
+        .section-nav {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .section-nav-btn {
+            padding: 12px 25px;
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .section-nav-btn.active {
+            background: var(--color-primary);
+            color: var(--color-bg);
+        }
+
+        .section-nav-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .confessions-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .confession-card {
+            background: linear-gradient(135deg, #2d1b2e, #1a0f2e);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid var(--color-accent);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .confession-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .confession-text {
+            color: #ffb6d9;
+            text-align: center;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .locked-msg {
+            color: #aaa;
+            font-size: 0.9em;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .final-message {
+            background: linear-gradient(135deg, var(--color-primary), #ff8ab3);
+            color: var(--color-bg);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3em;
+            line-height: 2;
+            margin-top: 30px;
+            box-shadow: 0 12px 40px rgba(255, 107, 157, 0.5);
+            animation: slideIn 0.8s ease-in;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2em;
+        }
+
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .flip-card {
+                height: 300px;
+            }
+
+            .interactive-section {
+                padding: 20px;
+            }
+
+            .stats {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flip-card {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎂 Happy Birthday 🎂</h1>
+            <p class="subtitle">Ananyaa</p>
+            <p style="color: #ffb6d9; font-size: 1.1em;">Yeah you're kinda important to me</p>
+        </header>
+
+        <div class="card-grid" id="cardGrid"></div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="revealedCount">0</span>
+                <span class="stat-label">Revealed</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalCount">4</span>
+                <span class="stat-label">Messages</span>
+            </div>
+        </div>
+
+        <div class="personality-stats">
+            <div class="stat-item">
+                <span class="stat-number" style="color: #ff6b9d;">10/10</span>
+                <span class="stat-label">Looks</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" style="color: #ffd700;">1/10</span>
+                <span class="stat-label">Brain</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" style="color: #ff8ab3;">9/10</span>
+                <span class="stat-label">Trust</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" style="color: var(--color-accent);">100/10</span>
+                <span class="stat-label">Pratz</span>
+            </div>
+        </div>
+
+        <div class="interactive-section">
+            <div class="interactive-title">🎯 UNLOCK THE CHAOS 🎯</div>
+
+            <div class="section-nav">
+                <button class="section-nav-btn active" onclick="switchSection('roast')">Roast vs Love 💕</button>
+                <button class="section-nav-btn" onclick="switchSection('loyalty')">Know Me? 🤔</button>
+                <button class="section-nav-btn" onclick="switchSection('confessions')">Confessions 🔥</button>
+            </div>
+
+            <!-- ROAST VS LOVE SECTION -->
+            <div id="roast" class="section-container active">
+                <button class="roast-button" onclick="generateRoast()">💥 Get a Roast OR Compliment 💥</button>
+                <div class="roast-display" id="roastDisplay">Click above to start...</div>
+            </div>
+
+            <!-- LOYALTY TEST SECTION -->
+            <div id="loyalty" class="section-container">
+                <div class="question-display">
+                    <div class="question-text" id="questionText">What's my worst habit?</div>
+                    <button class="roast-button" onclick="revealAnswer()">Reveal Answer 👀</button>
+                    <div class="answer-text" id="answerText">Click above to reveal...</div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="prevQuestion()">← Previous</button>
+                    <span style="align-self: center; color: #aaa;">Question <span id="questionNum">1</span> of 5</span>
+                    <button class="nav-btn" onclick="nextQuestion()">Next →</button>
+                </div>
+            </div>
+
+            <!-- CONFESSIONS SECTION -->
+            <div id="confessions" class="section-container">
+                <div class="confessions-list" id="confessionsList"></div>
+                <p style="text-align: center; color: #aaa; margin-top: 20px; font-size: 0.9em;">Click on confessions to unlock them...</p>
+            </div>
+
+            <div id="finalMessage"></div>
+        </div>
+
+        <div class="confetti-container" id="confettiContainer"></div>
+    </div>
+
+    <script>
+        const messages = [
+            {
+                title: "The 2 AM Sessions",
+                text: "You're the only one I can text random unhinged thoughts to and you just *get it* immediately. No explanation needed, no judgment, just pure chaos and laughter. You laugh at jokes that should probably get us arrested, and honestly? That's the best thing about you. We've said things that would make normal people uncomfortable but we're just vibing. You're my partner in crime and I'm not apologizing for it. 😂"
+            },
+            {
+                title: "Your Energy Is Insane",
+                text: "Okay, you know that mischievous look you get? That's my favorite thing about you. You make terrible decisions sound fun, you're always down for whatever chaos is brewing, and somehow we never get caught. You bring this energy into my life that makes everything feel less boring and more... *alive*. You're unapologetically yourself and I respect the hell out of that. 🔥"
+            },
+            {
+                title: "Real Talk Though",
+                text: "You're close to me because you're genuinely one of the best people I know. You don't need explanations for anything—I can be weird, chaotic, or just completely unhinged and you're just *there* for it. You've got this loyalty that's actually rare and you never judge, never question. When I'm being stupid, I tell you and you just laugh. That's real friendship. 💀"
+            },
+            {
+                title: "Honestly",
+                text: "You're the kind of girl best friend everyone wants but nobody deserves. You get my humor, you let me roast you mercilessly (and you take it like a champ), and you're just effortlessly cool about everything. Life's genuinely more fun with you around. So yeah, happy birthday to the person who makes my life less boring and infinitely more chaotic. That's the real one. 👑"
+            }
+        ];
+
+        const roasts = [
+            "You're so extra that you probably season your water 😂",
+            "Your laugh is loud enough to wake the dead, but honestly, it's my favorite sound 💕",
+            "You have the confidence of someone who's never been told 'no' and I respect that energy 🔥",
+            "Honestly, you're way too cool for anyone else, so you're stuck with me 💀",
+            "Your talent for making bad decisions sound fun is genuinely unmatched 🎉",
+            "You're the kind of chaotic good that makes life interesting 👑"
+        ];
+
+        const loyaltyQuestions = [
+            {
+                q: "What's my biggest flaw?",
+                a: "Probably overthinking everything and being too available when you need me (but you can't have that changed 💕)"
+            },
+            {
+                q: "My worst habit is?",
+                a: "Being way too sarcastic even when it's not the time, but you love roasting me back anyway 😂"
+            },
+            {
+                q: "The one thing that annoys you about me is?",
+                a: "That I always know when you're lying and won't let you get away with it 👀"
+            },
+            {
+                q: "If you had to describe me in 3 words, what would they be?",
+                a: "Unhinged, Loyal, and Annoyingly Honest - but that's exactly why you're my bestie 🔥"
+            },
+            {
+                q: "What do I always say that makes you laugh?",
+                a: "Honestly? Everything. You could read the phone book and I'd be laughing. That's the power you have 💀"
+            }
+        ];
+
+        const confessions = [
+            "You're the most unfiltered person I know and I love that about you",
+            "Sometimes I wonder how you even function but also can't imagine life without your chaos",
+            "Your mischievous smile before you say something unhinged is peak entertainment",
+            "You make terrible decisions sound fun and somehow we never get caught (yet 😂)",
+            "You're loyal as hell even when people don't deserve it, and that's actually beautiful",
+            "I've never felt judged by you even when I'm being completely weird",
+            "You light up a room just by existing - most people don't have that",
+            "The fact that you take my roasts like a champ is why you're one of a kind 👑"
+        ];
+
+        let revealedCards = new Set();
+        let currentQuestionIndex = 0;
+        let unlockedConfessions = new Set();
+        let roastToggle = false;
+
+        const cardGrid = document.getElementById('cardGrid');
+        const progressFill = document.getElementById('progressFill');
+        const revealedCount = document.getElementById('revealedCount');
+
+        function updateProgress() {
+            const percentage = (revealedCards.size / messages.length) * 100;
+            progressFill.style.width = percentage + '%';
+            revealedCount.textContent = revealedCards.size;
+        }
+
+        messages.forEach((msg, index) => {
+            const card = document.createElement('div');
+            card.className = 'flip-card';
+            card.setAttribute('data-index', index);
+            card.innerHTML = `
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div>
+                            <div class="front-number">${index + 1}</div>
+                            <div class="front-label">Tap This or Tap Me</div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="message-title">${msg.title}</div>
+                        <div class="message-text">${msg.text}</div>
+                    </div>
+                </div>
+            `;
+
+            card.addEventListener('click', function() {
+                const isFlipping = this.classList.toggle('flipped');
+                const cardIndex = this.getAttribute('data-index');
+                
+                if (isFlipping) {
+                    revealedCards.add(cardIndex);
+                } else {
+                    revealedCards.delete(cardIndex);
+                }
+                
+                updateProgress();
+            });
+
+            cardGrid.appendChild(card);
+        });
+
+        function switchSection(sectionId) {
+            document.querySelectorAll('.section-container').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.section-nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function generateRoast() {
+            const roastDisplay = document.getElementById('roastDisplay');
+            roastToggle = !roastToggle;
+            
+            if (roastToggle) {
+                const randomRoast = roasts[Math.floor(Math.random() * roasts.length)];
+                roastDisplay.textContent = randomRoast;
+            } else {
+                const compliments = [
+                    "You're genuinely one of the best people I know 💕",
+                    "Your energy makes everything better",
+                    "I'm lucky to have you as my bestie 👑",
+                    "You're cooler than you think you are 🔥",
+                    "Real ones like you are rare 💎"
+                ];
+                roastDisplay.textContent = compliments[Math.floor(Math.random() * compliments.length)];
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex = (currentQuestionIndex + 1) % loyaltyQuestions.length;
+            document.getElementById('questionText').textContent = loyaltyQuestions[currentQuestionIndex].q;
+            document.getElementById('answerText').textContent = 'Click above to reveal...';
+            document.getElementById('questionNum').textContent = currentQuestionIndex + 1;
+        }
+
+        function prevQuestion() {
+            currentQuestionIndex = (currentQuestionIndex - 1 + loyaltyQuestions.length) % loyaltyQuestions.length;
+            document.getElementById('questionText').textContent = loyaltyQuestions[currentQuestionIndex].q;
+            document.getElementById('answerText').textContent = 'Click above to reveal...';
+            document.getElementById('questionNum').textContent = currentQuestionIndex + 1;
+        }
+
+        function revealAnswer() {
+            document.getElementById('answerText').textContent = loyaltyQuestions[currentQuestionIndex].a;
+        }
+
+        function createConfessionCards() {
+            const confessionsList = document.getElementById('confessionsList');
+            confessions.forEach((confession, index) => {
+                const card = document.createElement('div');
+                card.className = 'confession-card';
+                card.innerHTML = `
+                    <div class="confession-text" id="confession-${index}">🔒 Click to unlock...</div>
+                    <div class="locked-msg" id="locked-${index}">Secret #${index + 1}</div>
+                `;
+                
+                card.addEventListener('click', function() {
+                    if (!unlockedConfessions.has(index)) {
+                        unlockedConfessions.add(index);
+                        document.getElementById(`confession-${index}`).textContent = confession;
+                        document.getElementById(`locked-${index}`).textContent = '';
+                        
+                        if (unlockedConfessions.size === confessions.length) {
+                            showFinalMessage();
+                        }
+                    }
+                });
+                
+                confessionsList.appendChild(card);
+            });
+        }
+
+        function showFinalMessage() {
+            const finalMsg = document.getElementById('finalMessage');
+            finalMsg.innerHTML = `
+                <div class="final-message">
+                    🔥 YOU UNLOCKED EVERYTHING 🔥
+                    <br><br>
+                    Real talk though? Happy birthday to the most unhinged, loyal, chaotic good person I know. You deserve someone who gets your energy without judgment, who laughs at your worst jokes, and who's there for the 2 AM sessions and the actual breakdown moments. 
+                    <br><br>
+                    That's me. Always will be.
+                    <br><br>
+                    Now go enjoy your day, you absolute legend. You're gonna have a sick one. 👑💕
+                </div>
+            `;
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confettiContainer');
+            confettiContainer.innerHTML = '';
+            const emojis = ['🎉', '✨', '🎂', '💕', '🔥', '😂', '👑', '💀'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-20px';
+                confetti.style.fontSize = (Math.random() * 1 + 1) + 'em';
+                confetti.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                confettiContainer.appendChild(confetti);
+                
+                const duration = Math.random() * 3 + 2;
+                const xOffset = (Math.random() - 0.5) * 100;
+                
+                confetti.animate([
+                    { transform: 'translateY(0) translateX(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(100vh) translateX(${xOffset}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'ease-in'
+                });
+            }
+        }
+
+        createConfessionCards();
+    </script>
+</body>
+</html>
